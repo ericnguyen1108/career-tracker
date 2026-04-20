@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Career Tracker",
+  "version": "1.0.0",
+  "description": "Save jobs from LinkedIn and any careers page to your tracker.",
+  "permissions": ["activeTab", "storage", "scripting", "sidePanel", "tabs"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://job-boards.eu.greenhouse.io/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://jobs.lever.co/*",
+    "https://*.workable.com/*",
+    "https://*.bamboohr.com/*",
+    "https://wellfound.com/*",
+    "https://*.workatastartup.com/*",
+    "https://*.efinancialcareers.co.uk/*",
+    "https://*.efinancialcareers.com/*",
+    "https://*.myworkdayjobs.com/*"
+  ],
+  "action": {
+    "default_title": "Career Tracker — Save this job",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html"
+}

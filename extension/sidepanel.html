@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Career Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdf2f5;
+      color: #1a1a2e;
+      font-size: 14px;
+    }
+    .header {
+      padding: 16px 20px 12px;
+      background: #fdf2f5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f3d4dc;
+    }
+    .header .logo {
+      width: 22px; height: 22px; border-radius: 6px; background: #0f4c4a;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 12px;
+    }
+    .header .title { font-weight: 600; flex: 1; }
+    .header .close { cursor: pointer; color: #666; font-size: 18px; }
+    .content {
+      padding: 16px 20px;
+      background: white;
+      min-height: 100vh;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 20px;
+    }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+    label .info {
+      color: #999;
+      margin-left: 4px;
+    }
+    .link-value {
+      font-weight: 600;
+      color: #1a1a2e;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+      color: #1a1a2e;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #0f4c4a;
+      box-shadow: 0 0 0 2px rgba(15, 76, 74, 0.1);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23666'%3E%3Cpath d='M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 011.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 18px;
+      padding-right: 34px;
+    }
+    .stars {
+      display: flex;
+      gap: 4px;
+      font-size: 22px;
+    }
+    .stars .star {
+      cursor: pointer;
+      color: #e0e0e0;
+      user-select: none;
+      transition: color 0.1s;
+    }
+    .stars .star.active { color: #f5b400; }
+    .stars .star:hover { color: #f5c840; }
+    .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-save {
+      width: 100%;
+      padding: 14px;
+      background: #0f4c4a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-save:hover { background: #0d3d3b; }
+    .btn-save:disabled { background: #999; cursor: not-allowed; }
+    .btn-secondary {
+      background: transparent;
+      color: #0f4c4a;
+      border: 1px solid #0f4c4a;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover { background: #f0f9f8; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .status.success { background: #d4edda; color: #155724; }
+    .status.error { background: #f8d7da; color: #721c24; }
+    .status.info { background: #d1ecf1; color: #0c5460; }
+    .footer-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+    }
+    .footer-link a {
+      color: #0f4c4a;
+      text-decoration: none;
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 16px 0;
+    }
+    .needs-config {
+      padding: 20px;
+      text-align: center;
+      color: #666;
+    }
+    .needs-config button {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">CT</div>
+    <div class="title">Career Tracker</div>
+  </div>
+
+  <div class="content" id="main">
+    <h2>Save Job</h2>
+
+    <!-- Config warning -->
+    <div id="config-warning" class="needs-config" style="display:none">
+      <p>Please configure Supabase to start saving jobs.</p>
+      <button class="btn-secondary" id="open-settings">Open Settings</button>
+    </div>
+
+    <div id="form">
+      <div class="field">
+        <label>Link <span class="info">ⓘ</span></label>
+        <div class="link-value" id="link-display">Loading...</div>
+      </div>
+
+      <div class="field">
+        <label>Job Title</label>
+        <input id="role" type="text" placeholder="e.g. Founder's Associate" />
+      </div>
+
+      <div class="field">
+        <label>Company</label>
+        <input id="company" type="text" placeholder="e.g. LightWork AI" />
+      </div>
+
+      <div class="row-grid">
+        <div class="field">
+          <label>Location</label>
+          <input id="location" type="text" placeholder="e.g. London" />
+        </div>
+        <div class="field">
+          <label>Max. Salary</label>
+          <input id="salary" type="text" placeholder="e.g. £75k" />
+        </div>
+      </div>
+
+      <div class="row-grid">
+        <div class="field">
+          <label>Deadline</label>
+          <input id="deadline" type="date" />
+        </div>
+        <div class="field">
+          <label>Follow-up</label>
+          <input id="follow-up" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Stage</label>
+        <select id="stage">
+          <option value="Bookmarked">Bookmarked</option>
+          <option value="Applying">Applying</option>
+          <option value="Applied">Applied</option>
+          <option value="Interviewing">Interviewing</option>
+          <option value="Negotiating">Negotiating</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Declined">Declined</option>
+          <option value="Rejected">Rejected</option>
+          <option value="No Response">No Response</option>
+          <option value="Archived">Archived</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Excitement</label>
+        <div class="stars" id="stars">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="notes" placeholder="Why is this a good fit? What caught your eye?"></textarea>
+      </div>
+
+      <button class="btn-save" id="save-btn">
+        <span>🔖</span> Save Link
+      </button>
+
+      <div id="status"></div>
+
+      <div class="footer-link">
+        <a id="dashboard-link" href="#" target="_blank">Open Dashboard</a> ·
+        <a href="#" id="settings-link">Settings</a> ·
+        <a href="#" id="refresh-link">Refresh</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
